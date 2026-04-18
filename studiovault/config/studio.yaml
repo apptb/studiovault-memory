@@ -1,0 +1,68 @@
+# StudioVault Memory Stack config — this host (Mac Studio Ultra)
+# POC scope: no custom extractor, no rerank, no multimodal, no OAI shim.
+# Populated progressively; Phase 0 ships the shape only.
+
+host:
+  triple:
+    username: brain
+    vault: StudioVault
+    host: Studio
+  user_id: konstantin-studio
+  vault_root: /Users/brain/Projects/StudioVault/StudioVault
+  enforce_triple: true   # reject writes whose triple != this host's
+
+# Phase 1 (POC) — vector store
+vector_store:
+  provider: qdrant
+  url: http://localhost:6333
+  collection: studiovault_brain_studio
+  metadata:
+    triple: brain/StudioVault/Studio
+
+# POC embedder — two switchable paths, user chooses at deploy
+embedder:
+  # Default: local-first via LM Studio OpenAI-compat endpoint
+  provider: lmstudio
+  base_url: http://localhost:1234/v1
+  model: TBD                           # locked at first init
+  expected_dim: TBD                    # written into vector-store metadata
+  # Alternative (user-gated per session, NOT default):
+  # provider: azure_openai
+  # endpoint: https://dev-vault.openai.azure.com/
+  # deployment: text-embedding-3-large (or equivalent on dev-vault)
+  # api_version: 2024-08-01-preview
+  # Uses the existing dev-vault/dev-project Foundry setup. Cloud path.
+  # Switch per capability-preservation.md (user-controlled per session).
+
+# Phase 3-lite (POC) — triple gate only; no custom instruction templates
+instructions:
+  enabled: false                       # Phase 3-full is post-POC
+  root: ./studiovault/instructions
+  template_key_pattern: "{triple}/domain-{domain}"
+  fallback: "{triple}/base"
+
+# Phase 7-lite (POC) — Unified Memory Client MCP
+mcp:
+  transport: stdio
+  tool_surface:
+    - remember
+    - recall
+    - forget
+    - health
+    - list_scopes
+  # Post-POC additions: recall_semantic, recall_exact, reconcile_status
+
+# Phase 9-lite (POC) — eval gate (minimal)
+evals:
+  triple_validity: ./studiovault/evals/triple_validity.yaml
+  basic_recall_sanity: ./studiovault/evals/basic_recall.yaml
+  metrics: [triple_rejection_rate, recall_at_5]
+
+# ── POST-POC (deferred) ──────────────────────────────────────────────────────
+#
+# extractor:   (Phase 2) LM Studio Gemma 4 31B Q6 / Q4_K_M fallback for fact extraction
+# reranker:    (Phase 4) sentence-transformers cross-encoder; pluggable for Cohere later
+# multimodal:  (Phase 5) image (CLIP) + audio (whisper.cpp / MLX-Whisper); Glasses voice-first hook
+# oai_shim:    (Phase 6) /v1/chat/completions + /v1/embeddings drop-in with tool-use structured outputs
+# azure_mcp:   Azure MCP Server adapter — leverages installed VS Code extension for Azure mgmt
+# foundry:     AI Foundry adapter — full dev-vault/dev-project path when user wants cloud-lean ops
