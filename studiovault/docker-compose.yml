@@ -1,0 +1,32 @@
+# StudioVault Memory Stack — Phase 1 service(s)
+# Separate compose file per stack; avoids tangling with upstream/docker-compose.yml
+# and with other Docker stacks on this host (stremio-hub, studiovault_serena-config).
+#
+# Lifecycle:
+#   up:   docker-compose -f studiovault/docker-compose.yml up -d
+#   down: docker-compose -f studiovault/docker-compose.yml down
+#   wipe: docker-compose -f studiovault/docker-compose.yml down -v   # destroys embeddings
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.0
+    container_name: studiovault-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # HTTP
+      - "6334:6334"   # gRPC
+    volumes:
+      - qdrant-studiovault-data:/qdrant/storage
+    environment:
+      - QDRANT__LOG_LEVEL=INFO
+      - QDRANT__TELEMETRY_DISABLED=true
+      # No QDRANT__SERVICE__API_KEY — auth disabled (localhost-only POC service).
+      # Setting it to empty string enables auth with an empty key (1.12 behavior).
+
+volumes:
+  qdrant-studiovault-data:
+    name: qdrant-studiovault-data
+    labels:
+      triple: brain/StudioVault/Studio
+      project: studiovault-memory
+      phase: "1"

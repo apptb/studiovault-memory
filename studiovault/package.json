@@ -1,0 +1,16 @@
+{
+  "name": "studiovault-memory",
+  "version": "0.1.0-phase1",
+  "private": true,
+  "description": "StudioVault-specific layer atop CaviraOSS/OpenMemory fork. POC scope: Qdrant + triple gate + Unified Client.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "bootstrap": "node ./bootstrap.mjs",
+    "health": "node ./health-server.mjs",
+    "smoke": "node ./smoke-test.mjs",
+    "docker:up": "docker-compose -f ./docker-compose.yml up -d",
+    "docker:down": "docker-compose -f ./docker-compose.yml down",
+    "docker:wipe": "docker-compose -f ./docker-compose.yml down -v"
+  }
+}
