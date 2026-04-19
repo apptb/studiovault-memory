@@ -1,0 +1,64 @@
+{
+  "mcpServers": {
+    "memory": {
+      "command": "node",
+      "args": [
+        "/Users/brain/Projects/StudioVault/StudioVault/.claude/scripts/mcp-memory-bridge.mjs"
+      ],
+      "env": {
+        "MEMORY_GATEWAY_URL": "http://127.0.0.1:8766"
+      },
+      "timeout": 30000,
+      "description": "Memory KG via memory-gateway daemon"
+    },
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "timeout": 30000,
+      "description": "GitHub MCP - PR/issue management"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/brain/Projects"
+      ],
+      "timeout": 30000,
+      "description": "Filesystem MCP - file operations across projects"
+    },
+    "serena": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://127.0.0.1:8080/sse"
+      ],
+      "timeout": 60000,
+      "description": "Serena LSP intelligence (Docker) - start with: docker compose -f docker-compose.serena.yml up -d"
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "timeout": 60000,
+      "description": "Chrome DevTools - browser automation, debugging, performance analysis"
+    }
+  },
+  "notes": {
+    "purpose": "User-level MCP servers for Claude Code CLI",
+    "scope": "Available in all projects when using Claude Code",
+    "projectOverride": "Project .claude/config/mcp.json takes precedence",
+    "created": "2026-01-29",
+    "updated": "2026-01-29",
+    "serenaNote": "Requires docker-compose.serena.yml running in project"
+  }
+}

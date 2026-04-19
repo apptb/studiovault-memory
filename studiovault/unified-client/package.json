@@ -1,0 +1,16 @@
+{
+  "name": "studiovault-unified-client",
+  "version": "0.1.0-phase7lite",
+  "private": true,
+  "description": "Phase 7-lite Unified Memory Client MCP server — Plane B semantic layer for StudioVault",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "main": "mcp-server.mjs",
+  "scripts": {
+    "start": "node mcp-server.mjs",
+    "test": "node --test test/roundtrip.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.11.0"
+  }
+}
