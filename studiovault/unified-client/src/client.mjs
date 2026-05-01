@@ -125,6 +125,19 @@ export class UnifiedMemoryClient {
   }
 
   /**
+   * List known scopes (triples) visible to this client instance.
+   * POC: returns only this host's triple derived from dim-lock.
+   * @returns {Promise<{triples: string[], agent_ids: string[], run_ids: string[]}>}
+   */
+  async listScopes() {
+    return {
+      triples: [EXPECTED_TRIPLE],
+      agent_ids: [this._lock.agent_id ?? "claude-code-local"],
+      run_ids: [this._lock.run_id ?? "studiovault-v1"],
+    };
+  }
+
+  /**
    * Health check for the Unified Client and its backends.
    * @returns {Promise<object>}
    */

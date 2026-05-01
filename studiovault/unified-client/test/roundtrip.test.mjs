@@ -98,4 +98,13 @@ describe("UnifiedMemoryClient Phase 7-lite round-trip", () => {
       "should throw on negative id"
     );
   });
+
+  // T6 — listScopes (C3 amendment: memory_list_scopes)
+  test("listScopes() returns this host's triple", async () => {
+    const scopes = await client.listScopes();
+    assert.ok(Array.isArray(scopes.triples), "triples must be an array");
+    assert.ok(scopes.triples.includes("brain/StudioVault/Studio"), "must include host triple");
+    assert.ok(Array.isArray(scopes.agent_ids), "agent_ids must be an array");
+    assert.ok(Array.isArray(scopes.run_ids), "run_ids must be an array");
+  });
 });

@@ -2,6 +2,9 @@
 // Self-contained; no upstream OpenMemory coupling. Upstream integration
 // happens later (Phase 7-lite Unified Client) by wrapping this adapter.
 
+// id=0 is reserved for collection-level metadata; excluded from all search/count results.
+const META_POINT_ID = 0;
+
 export class QdrantAdapter {
   /**
    * @param {{url: string, collection: string, distance?: string, triple?: string}} cfg
@@ -43,7 +46,7 @@ export class QdrantAdapter {
     // Stamp triple + provenance into collection-level payload index so any
     // snapshot carries its origin. Qdrant has no collection metadata field;
     // we store it as a special _meta point at id=0.
-    await this.upsert(0, new Array(dim).fill(0), {
+    await this.upsert(META_POINT_ID, new Array(dim).fill(0), {
       _meta: true,
       triple: this.triple,
       created: new Date().toISOString(),
@@ -61,11 +64,15 @@ export class QdrantAdapter {
 
   async search(vector, topK = 5, filter) {
     const body = { vector, limit: topK, with_payload: true };
-    if (filter) body.filter = filter;
-    // Exclude the _meta point from normal searches.
+    // Merge caller filter with the mandatory _meta exclusion so the metadata point
+    // (id=0) never appears in results regardless of what filter the caller passes.
+    const callerFilter = filter ?? {};
     body.filter = {
-      must_not: [{ key: "_meta", match: { value: true } }],
-      ...(body.filter ?? {}),
+      ...callerFilter,
+      must_not: [
+        { key: "_meta", match: { value: true } },
+        ...(callerFilter.must_not ?? []),
+      ],
     };
     const r = await this.#req("POST", `/collections/${this.collection}/points/search`, body);
     return r?.result ?? [];

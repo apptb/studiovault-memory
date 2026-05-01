@@ -1,0 +1,45 @@
+{
+  "mcpServers": {
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "description": "GitHub MCP (requires GITHUB_PERSONAL_ACCESS_TOKEN in environment)"
+    },
+    "obsidian-claude-code": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://127.0.0.1:22360/sse"
+      ],
+      "description": "Vault file operations via Obsidian Claudian plugin"
+    },
+    "memory": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/Users/brain/Projects/StudioVault/StudioVault/.claude/scripts/mcp-memory-bridge.mjs"
+      ],
+      "env": {
+        "MEMORY_GATEWAY_URL": "http://127.0.0.1:8766"
+      },
+      "timeout": 30000,
+      "description": "Memory KG via local memory-gateway daemon (single-writer, 127.0.0.1:8766)"
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "timeout": 60000,
+      "description": "Chrome DevTools - browser automation, debugging, performance"
+    }
+  }
+}

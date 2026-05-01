@@ -45,11 +45,11 @@ instructions:
 mcp:
   transport: stdio
   tool_surface:
-    - remember
-    - recall
-    - forget
-    - health
-    - list_scopes
+    - memory_store
+    - memory_search
+    - memory_delete
+    - memory_health
+    - memory_list_scopes
   # Post-POC additions: recall_semantic, recall_exact, reconcile_status
 
 # Phase 9-lite (POC) — eval gate (minimal)

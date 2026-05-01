@@ -1,0 +1,89 @@
+{
+  "mcpServers": {
+    "obsidian-claude-code": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://127.0.0.1:22360/sse"
+      ],
+      "timeout": 30000,
+      "description": "Vault file operations via Obsidian plugin"
+    },
+    "obsidian-mcp-tools": {
+      "command": "echo",
+      "args": [
+        "DEPRECATED 2026-01-26 - use obsidian-claude-code + obsidian_api"
+      ],
+      "timeout": 5000,
+      "description": "DEPRECATED - replaced by Claudian (obsidian-claude-code + obsidian_api)",
+      "disabled": true
+    },
+    "serena": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://127.0.0.1:9121/sse"
+      ],
+      "timeout": 60000,
+      "description": "Serena LSP intelligence (Docker :9121) - multi-client code analysis"
+    },
+    "semantic-search": {
+      "command": "echo",
+      "args": [
+        "DISABLED - requires Python 3.10+ and MLX setup"
+      ],
+      "env": {},
+      "timeout": 5000,
+      "description": "DEFERRED - Local MLX embedding search (requires homebrew + Python 3.12 setup)",
+      "disabled": true
+    },
+    "memory": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-v",
+        "/Users/brain/.claude/memory-store:/Users/brain/.claude/memory-store",
+        "-e",
+        "MEMORY_FILE_PATH=/Users/brain/.claude/memory-store/studiovault-memory.json",
+        "mcp/memory"
+      ],
+      "timeout": 30000,
+      "description": "MCP Memory server (Docker) - persistent knowledge store"
+    },
+    "claude-code-local": {
+      "command": "/Users/brain/.local/bin/claude",
+      "args": [
+        "mcp",
+        "serve",
+        "--verbose"
+      ],
+      "env": {
+        "CLAUDE_CODE_PERMISSION_MODE": "default",
+        "VAULT_PATH": "/Users/brain/Projects/StudioVault/StudioVault"
+      },
+      "timeout": 300000,
+      "description": "Claude Code CLI as MCP bridge - wide tool access with user approval for impactful operations"
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "timeout": 60000,
+      "description": "Chrome DevTools - browser automation, debugging, performance analysis (26 tools)"
+    }
+  },
+  "notes": {
+    "status": "CONFIGURED for StudioVault - Phase 2",
+    "vaultPath": "/Users/brain/Projects/StudioVault/StudioVault",
+    "memoryUserId": "konstantin-studiovault",
+    "lastUpdated": "2026-01-29",
+    "deprecations": "obsidian-mcp-tools (2026-01-26), semantic-search (deferred)",
+    "serena": "Start with: docker compose -f docker-compose.serena.yml up -d"
+  }
+}
